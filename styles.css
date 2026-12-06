@@ -126,13 +126,20 @@ body.intro-open { overflow: hidden; }
   background: var(--silver-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .guests__names {
-  margin: 4cqw 0 0;
-  min-height: 1.1em;
-  font: 400 12cqw/1.15 "Great Vibes", cursive;
-  padding: 0 .15em;
+  flex-shrink: 0;                       /* que el contenedor nunca lo achique ni lo corte */
+  margin: 3.5cqw 0 0;
+  min-height: 1.2em;
+  font: italic 400 10cqw/1.28 "Playfair Display", serif;
+  letter-spacing: .01em;
+  text-wrap: balance;
   background: var(--silver-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 0 10px rgba(212, 217, 227, .35));
+  background-size: 100% 1.28em; background-repeat: repeat-y;   /* mismo plateado en cada renglón */
+  text-shadow: none;
 }
+/* el tamaño baja según la cantidad de nombres (lo marca script.js) */
+.guests__names.names--m { font-size: 7.6cqw; }
+.guests__names.names--l { font-size: 6.6cqw; }
+.guests__names.names--xl { font-size: 5.6cqw; }
 .guests .divider { width: 60%; margin: 4cqw auto; font-size: 3.4cqw; }
 .guests__places {
   margin: 0;

@@ -169,3 +169,18 @@
     });
   });
 })();
+
+/* Nombres de invitados: el tamaño se ajusta a cuántos nombres trae el token */
+(function () {
+  var el = document.getElementById("nombres-invitados");
+  if (!el) return;
+  function fit() {
+    var n = el.textContent.trim().length;
+    el.classList.remove("names--m", "names--l", "names--xl");
+    if (n > 56) el.classList.add("names--xl");
+    else if (n > 36) el.classList.add("names--l");
+    else if (n > 18) el.classList.add("names--m");
+  }
+  new MutationObserver(fit).observe(el, { childList: true, characterData: true, subtree: true });
+  fit();
+})();
