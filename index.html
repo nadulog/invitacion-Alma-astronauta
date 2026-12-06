@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05060f">
+  <meta name="description" content="Un sueño, una noche y un universo de recuerdos por crear. Te espero el sábado 24 de julio para celebrar mis XV 🪐✨">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="Mis XV · Alma">
+  <meta property="og:title" content="Alma · Mis XV 🪐 ¡Estás invitado/a!">
+  <meta property="og:description" content="Un sueño, una noche y un universo de recuerdos por crear. Te espero el sábado 24 de julio para celebrar mis XV 🪐✨">
+  <!-- PENDIENTE: cuando esté publicada, agregar og:url y og:image con la URL completa (assets/whatsapp-alma.jpg) -->
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mis XV, Alma">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Alma · Mis XV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Great+Vibes&family=Montserrat:wght@300;400;500&family=Playfair+Display:wght@400&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/01-portada.jpg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="intro-open date-locked" data-event-date="2027-07-24T21:00:00-03:00">
+  <canvas class="starfield" aria-hidden="true"></canvas>
+
+  <!-- Intro -->
+  <section class="intro" aria-labelledby="intro-title">
+    <div class="intro__card">
+      <p class="intro__eyebrow">MIS XV</p>
+      <h1 id="intro-title" class="intro__name">Alma</h1>
+      <div class="divider" aria-hidden="true"><span>✦</span></div>
+      <p class="intro__date">24 · 07 · 2027</p>
+      <p class="intro__question">¿Cómo querés entrar?</p>
+      <div class="intro__actions">
+        <button type="button" class="intro__btn intro__btn--music" data-enter-with-music><span aria-hidden="true">♪</span> ENTRAR CON MÚSICA</button>
+        <button type="button" class="intro__btn" data-enter-without-music>ENTRAR SIN MÚSICA</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- data-twinkles: destellos en píxeles de la pieza (941×1672) -->
+  <main class="invitation">
+    <!-- 1. Portada -->
+    <section class="panel panel--cover" aria-label="Portada: Mis XV, Alma" data-twinkles="812,912 270,672 852,30 488,622">
+      <div class="panel__stage">
+        <img src="assets/01-portada.jpg" alt="Mis XV, Alma. Una astronauta flota junto a la luna" width="941" height="1672" fetchpriority="high">
+      </div>
+    </section>
+
+    <!-- 2. Invitados (fondo libre; nombres y lugares los completa ?invite=<token>) -->
+    <section class="panel guests" aria-labelledby="nombres-invitados" data-twinkles="148,272 878,377 752,1268 42,1300">
+      <div class="panel__stage">
+        <img src="assets/02-invitados.jpg" alt="" width="941" height="1672" loading="lazy" decoding="async">
+        <div class="guests__content">
+          <p class="guests__eyebrow">MIS XV · ALMA</p>
+          <p class="guests__title">Esta invitación es para</p>
+          <h2 id="nombres-invitados" class="guests__names"></h2>
+          <div class="divider" aria-hidden="true"><span>✦</span></div>
+          <p id="cantidad-lugares" class="guests__places"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Frase -->
+    <section class="panel" aria-label="Frase" data-twinkles="258,444 745,980 878,415 60,1310">
+      <div class="panel__stage">
+        <img src="assets/03-frase.jpg" alt="Un sueño, una noche y un universo de recuerdos por crear. Quiero compartirlo con vos." width="941" height="1671" loading="lazy" decoding="async">
+      </div>
+    </section>
+
+    <!-- 4. Cuenta regresiva: los planetas flotan dentro de la órbita
+         (mitad de atrás de la órbita debajo de los planetas, mitad de adelante encima) -->
+    <section class="panel" aria-label="Cuenta regresiva" data-twinkles="262,403 660,1225 895,410 58,1310">
+      <div class="panel__stage">
+        <img src="assets/04-cuenta-regresiva.jpg" alt="Faltan" width="941" height="1670" loading="lazy" decoding="async">
+        <svg class="orbit orbit--back" viewBox="0 0 941 1670" aria-hidden="true">
+          <path d="M18.5 830.5 A454 72.5 0 0 1 926.5 830.5" />
+        </svg>
+        <div class="countdown" role="timer" aria-live="off">
+          <div class="orb" style="left:8.29%;--d:0s"><img src="assets/esfera-1.png" alt="" width="184" height="184"><strong data-unit="days">00</strong><span class="sr-only">días</span></div>
+          <div class="orb" style="left:30.07%;--d:-1.6s"><img src="assets/esfera-2.png" alt="" width="184" height="184"><strong data-unit="hours">00</strong><span class="sr-only">horas</span></div>
+          <div class="orb" style="left:51.86%;--d:-3.1s"><img src="assets/esfera-3.png" alt="" width="184" height="184"><strong data-unit="minutes">00</strong><span class="sr-only">minutos</span></div>
+          <div class="orb" style="left:73.33%;--d:-0.8s"><img src="assets/esfera-4.png" alt="" width="184" height="184"><strong data-unit="seconds">00</strong><span class="sr-only">segundos</span></div>
+        </div>
+        <svg class="orbit orbit--front" viewBox="0 0 941 1670" aria-hidden="true">
+          <defs>
+            <radialGradient id="glint">
+              <stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#cfe0ff" stop-opacity=".9"/><stop offset="1" stop-color="#6f9bff" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <path class="orbit__glow" d="M18.5 830.5 A454 72.5 0 0 0 926.5 830.5" />
+          <path d="M18.5 830.5 A454 72.5 0 0 0 926.5 830.5" />
+          <g class="orbit__glint"><circle cx="60" cy="861" r="22" fill="url(#glint)"/><path d="M38 861h44M60 849v24" /></g>
+          <g class="orbit__glint orbit__glint--2"><circle cx="895" cy="857" r="22" fill="url(#glint)"/><path d="M873 857h44M895 845v24" /></g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 5. Fecha y hora -->
+    <section class="panel panel--date" aria-label="Fecha y hora" data-twinkles="705,555 170,620 680,858 806,1348">
+      <div class="panel__stage">
+        <img src="assets/05-fecha-hora.jpg" alt="Sábado 24 de julio de 2027, 21:00 hs. Se ruega puntualidad. Hasta las 04:00 am" width="941" height="1672" loading="lazy" decoding="async">
+        <div class="scratch" aria-label="Raspá para descubrir la fecha">
+          <canvas class="scratch__canvas" aria-hidden="true"></canvas>
+        </div>
+        <a class="hotspot" data-calendar style="left:16%;top:88.9%;width:68%;height:5.2%" href="#" aria-label="Agregar al calendario"></a>
+      </div>
+    </section>
+
+    <!-- 6. Cómo llegar -->
+    <section class="panel" aria-label="Cómo llegar" data-twinkles="468,843 168,398 308,828 822,975">
+      <div class="panel__stage">
+        <img src="assets/06-como-llegar.jpg" alt="Cómo llegar: Alma Eventos" width="941" height="1672" loading="lazy" decoding="async">
+        <button class="hotspot" type="button" data-open="location-modal" style="left:13.6%;top:80.6%;width:72.8%;height:6.6%" aria-label="Ver ubicación de Alma Eventos"></button>
+      </div>
+    </section>
+
+    <!-- 7. Dress code -->
+    <section class="panel" aria-label="Dress code" data-twinkles="180,118 855,780 470,355 470,910 832,1350">
+      <div class="panel__stage">
+        <img src="assets/07-dress-code.jpg" alt="Dress code: elegante sport. Colores reservados: champagne y beige" width="941" height="1672" loading="lazy" decoding="async">
+      </div>
+    </section>
+
+    <!-- 8. Música (tocar los auriculares prende o pausa la música) -->
+    <section class="panel panel--music" aria-label="Música" data-twinkles="630,540 815,690 800,880 190,1000">
+      <div class="panel__stage">
+        <img src="assets/08-musica.jpg" alt="Música. Ayudame a armar la playlist de este gran día" width="941" height="1672" loading="lazy" decoding="async">
+        <div class="notes" aria-hidden="true"><i>♪</i><i>♫</i><i>♪</i><i>♬</i><i>♪</i></div>
+        <button class="hotspot" type="button" data-toggle-music style="left:22%;top:27%;width:56%;height:34%;border-radius:50%" aria-label="Prender o pausar la música"></button>
+        <a class="hotspot" style="left:18.7%;top:74.9%;width:62.6%;height:6.6%" href="https://open.spotify.com/playlist/4u3tbKynVOvJJPSoHaOLKT?si=qSmLaVB5SGSCC-R6nMawLQ&amp;utm_source=whatsapp&amp;pt=fa3550720209ca497450d3fc26994ec5&amp;pi=HZ6MXubfSSevH" target="_blank" rel="noopener noreferrer" aria-label="Sumar mi canción a la playlist"></a>
+      </div>
+    </section>
+
+    <!-- 9. Regalos -->
+    <section class="panel" aria-label="Regalos" data-twinkles="835,640 425,705 655,685 880,1525">
+      <div class="panel__stage">
+        <img src="assets/09-regalos.jpg" alt="Regalos. Tu presencia es mi mejor regalo, pero si estás pensando en hacerme un presente, acá te dejo mis datos." width="941" height="1672" loading="lazy" decoding="async">
+        <button class="hotspot" type="button" data-open="gift-modal" style="left:18.7%;top:76.4%;width:62.6%;height:6.6%" aria-label="Ver mis datos para regalo"></button>
+      </div>
+    </section>
+
+    <!-- 10. Valor de la tarjeta -->
+    <section class="panel" aria-label="Valor de la tarjeta" data-twinkles="520,425 498,868 810,1100 370,1405">
+      <div class="panel__stage">
+        <img src="assets/10-valor-tarjeta.jpg" alt="Valor de la tarjeta. Adultos $165.000. Menores de 2 años no abonan. Abonar hasta el 24 de junio de 2027" width="941" height="1671" loading="lazy" decoding="async">
+        <button class="glass-btn" type="button" data-open="pay-modal" style="left:19%;top:79.6%;width:62%;height:6.2%">VER DATOS</button>
+      </div>
+    </section>
+
+    <!-- 11. Confirmación -->
+    <section class="panel" aria-label="Confirmación de asistencia" data-twinkles="470,600 470,300 470,948 910,555 40,465">
+      <div class="panel__stage">
+        <img src="assets/11-confirmacion.jpg" alt="Confirmación de asistencia. Espero contar con tu presencia. Confirmá tu asistencia hasta el 24 de junio de 2027" width="941" height="1670" loading="lazy" decoding="async">
+        <span class="btn-glow" style="left:11.7%;top:68.4%;width:76.6%;height:6.9%" aria-hidden="true"></span>
+        <a id="boton-confirmar" class="hotspot" style="left:11.7%;top:68.4%;width:76.6%;height:6.9%" target="_blank" rel="noopener noreferrer" aria-label="Confirmar asistencia a los XV de Alma"></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12. Footer -->
+  <footer class="footer">
+    <div class="panel__stage panel__stage--footer">
+      <img src="assets/12-footer.jpg" alt="Hecho con amor por BloomDate" width="2172" height="724" loading="lazy" decoding="async">
+      <a class="hotspot" style="left:71.9%;top:34.7%;width:6.5%;height:19.4%;border-radius:50%" href="https://wa.me/5491140436324" target="_blank" rel="noopener noreferrer" aria-label="Escribir a BloomDate por WhatsApp"></a>
+      <a class="hotspot" style="left:80.2%;top:34.7%;width:6.5%;height:19.4%;border-radius:50%" href="https://www.instagram.com/bloomdate.invitaciones/" target="_blank" rel="noopener noreferrer" aria-label="Seguir a BloomDate en Instagram"></a>
+      <a class="hotspot" style="left:88.4%;top:34.7%;width:6.5%;height:19.4%;border-radius:50%" href="https://bloomdate-site.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Visitar el sitio web de BloomDate"></a>
+    </div>
+  </footer>
+
+  <!-- Modal: Cómo llegar -->
+  <dialog id="location-modal" class="img-modal" aria-labelledby="location-modal-title">
+    <div class="img-modal__stage" style="aspect-ratio: 941 / 1672">
+      <img src="assets/modal-como-llegar.jpg" alt="" width="941" height="1672" decoding="async">
+      <h2 id="location-modal-title" class="sr-only">¿Cómo querés llegar? Alma Eventos, Blvd. Urquiza 1910, San Lorenzo, Santa Fe</h2>
+      <button class="hotspot" style="left:78.6%;top:24%;width:7.8%;height:4.4%;border-radius:50%" type="button" data-close aria-label="Cerrar"></button>
+      <a class="hotspot" style="left:16.8%;top:48.8%;width:66.4%;height:6.2%" href="https://maps.app.goo.gl/PAafwMPrAMnqR1L18?g_st=ic" target="_blank" rel="noopener noreferrer" aria-label="Abrir en Google Maps"></a>
+      <a class="hotspot" style="left:16.8%;top:57.2%;width:66.4%;height:6.2%" href="https://waze.com/ul?q=Blvd.%20Urquiza%201910%2C%20San%20Lorenzo%2C%20Santa%20Fe&amp;navigate=yes" target="_blank" rel="noopener noreferrer" aria-label="Abrir en Waze"></a>
+      <button class="hotspot" style="left:16.8%;top:65.5%;width:66.4%;height:6.2%" type="button" data-copy="Alma Eventos, Blvd. Urquiza 1910, San Lorenzo, Santa Fe" data-msg="¡Ubicación copiada!" aria-label="Copiar ubicación"></button>
+      <span class="toast" aria-live="polite"></span>
+    </div>
+  </dialog>
+
+  <!-- Modal: Mis datos -->
+  <dialog id="gift-modal" class="img-modal" aria-labelledby="gift-modal-title">
+    <div class="img-modal__stage" style="aspect-ratio: 941 / 1672">
+      <img src="assets/modal-mis-datos.jpg" alt="" width="941" height="1672" decoding="async">
+      <div class="sr-only">
+        <h2 id="gift-modal-title">Datos para transferencia</h2>
+        <p>Alias: Almi.m89. Titular: Alma Montero.</p>
+      </div>
+      <button class="hotspot" style="left:78.1%;top:27.2%;width:7.8%;height:4.4%;border-radius:50%" type="button" data-close aria-label="Cerrar"></button>
+      <button class="hotspot" style="left:19%;top:54.4%;width:62%;height:5.8%" type="button" data-copy="Almi.m89" data-msg="¡Alias copiado!" aria-label="Copiar alias Almi.m89"></button>
+      <span class="toast" aria-live="polite"></span>
+    </div>
+  </dialog>
+
+  <!-- Modal: Datos para pagar la tarjeta -->
+  <dialog id="pay-modal" class="img-modal" aria-labelledby="pay-modal-title">
+    <div class="pay-card">
+      <button class="pay-card__close" type="button" data-close aria-label="Cerrar">&times;</button>
+      <span class="pay-card__star" aria-hidden="true"></span>
+      <h2 id="pay-modal-title" class="pay-card__title">Datos para<br>el pago</h2>
+      <div class="pay-card__divider" aria-hidden="true"><span>✦</span></div>
+
+      <p class="pay-card__label">Titular</p>
+      <p class="pay-card__value">Montero, Alma Brianna</p>
+      <p class="pay-card__sub">CUIL 27-52755020-9</p>
+
+      <p class="pay-card__label">Nº de cuenta</p>
+      <p class="pay-card__value pay-card__value--num">CA $ 076071283405</p>
+
+      <p class="pay-card__label">CBU</p>
+      <p class="pay-card__value pay-card__value--num">3300076120760712834053</p>
+      <button class="pay-card__copy" type="button" data-copy="3300076120760712834053" data-msg="¡CBU copiado!">Copiar CBU</button>
+
+      <p class="pay-card__label">Alias</p>
+      <p class="pay-card__value">GRUTA.CHACRA.POSTE</p>
+      <button class="pay-card__copy" type="button" data-copy="GRUTA.CHACRA.POSTE" data-msg="¡Alias copiado!">Copiar alias</button>
+
+      <div class="pay-card__divider" aria-hidden="true"><span>✦</span></div>
+      <a class="pay-card__send" href="https://wa.me/5493417550633?text=Hola%21%20Te%20env%C3%ADo%20el%20comprobante%20de%20pago%20de%20la%20tarjeta%20para%20los%20XV%20de%20Alma%20%F0%9F%AA%90" target="_blank" rel="noopener noreferrer">Enviar comprobante de pago</a>
+      <span class="toast" aria-live="polite"></span>
+    </div>
+  </dialog>
+
+  <audio id="backgroundMusic" preload="auto" loop>
+    <source src="assets/musica.mp3" type="audio/mpeg">
+  </audio>
+  <button class="audio-toggle" type="button" aria-label="Reproducir música" aria-pressed="false">
+    <span class="audio-toggle__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="audio-toggle__note" aria-hidden="true">♪</span>
+  </button>
+
+  <script src="script.js"></script>
+  <script src="scratch.js"></script>
+  <script src="efectos.js"></script>
+  <script src="invitation-personalization.js"></script>
+</body>
+</html>

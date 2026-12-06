@@ -1,0 +1,406 @@
+:root {
+  --black: #05060f;
+  --night: #0d1640;
+  --silver: #d4d9e3;
+  --muted: #a9b1c6;
+  --border: rgba(212, 217, 227, .22);
+  --silver-grad: linear-gradient(180deg, #ffffff 0%, #e3e7ef 40%, #9aa3b5 62%, #f1f3f8 100%);
+  --page-w: min(100%, 480px);
+}
+
+* { box-sizing: border-box; }
+html { background: var(--black); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 50% 0%, var(--night), var(--black) 70%) fixed;
+  color: #fff;
+  font-family: "Montserrat", system-ui, sans-serif;
+  text-align: center;
+  -webkit-font-smoothing: antialiased;
+}
+body.intro-open { overflow: hidden; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.starfield { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+.divider { display: flex; align-items: center; gap: .8rem; margin: 1rem auto; width: 70%; color: var(--silver); font-size: .9rem; }
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #9aa3b5, transparent); }
+
+/* Intro */
+.intro {
+  position: fixed; inset: 0; z-index: 30;
+  display: grid; place-items: center;
+  padding: 1.5rem;
+  background: radial-gradient(circle at 50% 40%, #172463, var(--black) 75%);
+  transition: opacity 1s ease, visibility 1s;
+}
+.intro.is-leaving { opacity: 0; visibility: hidden; }
+.intro__card { position: relative; z-index: 1; }
+.intro__eyebrow { margin: 0 0 .4rem; font: 400 .8rem "Montserrat", sans-serif; letter-spacing: .5em; color: var(--silver); }
+.intro__name {
+  margin: 0;
+  font: 400 clamp(5rem, 28vw, 8.5rem)/1.1 "Great Vibes", cursive;
+  padding: 0 .2em;
+  background: var(--silver-grad);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 14px rgba(212, 217, 227, .4));
+}
+.intro__date { margin: 0 0 2rem; font: 400 .95rem "Cinzel", serif; letter-spacing: .3em; color: var(--silver); }
+.intro__question { margin: 0 0 1.2rem; color: var(--muted); font-weight: 300; }
+.intro__actions { display: grid; gap: .8rem; justify-items: center; }
+.intro__btn {
+  min-width: 250px;
+  padding: .95rem 1.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 217, 227, .55);
+  background: rgba(13, 22, 64, .55);
+  color: #fff;
+  font: 400 .78rem/1 "Montserrat", sans-serif;
+  letter-spacing: .22em;
+  cursor: pointer;
+  box-shadow: inset 0 0 18px rgba(111, 143, 216, .25);
+  transition: transform .2s;
+}
+.intro__btn:active { transform: scale(.96); }
+.intro__btn--music { background: linear-gradient(180deg, rgba(60, 90, 190, .6), rgba(13, 22, 64, .8)); box-shadow: 0 0 22px rgba(111, 143, 216, .45), inset 0 0 18px rgba(255, 255, 255, .12); }
+
+/* Piezas */
+.invitation, .footer { position: relative; z-index: 1; width: var(--page-w); margin: 0 auto; }
+.invitation { box-shadow: 0 0 80px rgba(0, 0, 0, .6); }
+.panel { position: relative; overflow: hidden; }
+.panel__stage { position: relative; container-type: inline-size; }
+.panel__stage > img { display: block; width: 100%; height: auto; }
+
+
+/* Botones invisibles sobre la imagen */
+.hotspot {
+  position: absolute; z-index: 3;
+  display: block;
+  padding: 0; border: 0; border-radius: 999px;
+  background: transparent;
+  color: transparent; font-size: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background .2s, box-shadow .2s;
+}
+.hotspot:active { background: rgba(255, 255, 255, .1); box-shadow: 0 0 24px rgba(160, 185, 255, .5); }
+.hotspot:focus-visible { outline: 2px solid var(--silver); outline-offset: 3px; }
+
+.btn-glow {
+  position: absolute; z-index: 2; border-radius: 999px; pointer-events: none;
+  animation: glow 2.6s ease-in-out infinite;
+}
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 0 rgba(120, 150, 255, 0); }
+  50% { box-shadow: 0 0 34px rgba(120, 150, 255, .6); }
+}
+
+/* Destellos */
+.twinkle {
+  position: absolute; z-index: 2; pointer-events: none;
+  width: 7cqw; height: 7cqw; margin: -3.5cqw 0 0 -3.5cqw;
+  background:
+    radial-gradient(circle, #fff 0 8%, rgba(200, 215, 255, .6) 14%, transparent 40%),
+    linear-gradient(90deg, transparent 47%, rgba(255, 255, 255, .9) 50%, transparent 53%),
+    linear-gradient(0deg, transparent 47%, rgba(255, 255, 255, .9) 50%, transparent 53%);
+  opacity: 0;
+  animation: twinkle 3.6s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(45deg); }
+}
+
+/* Invitados */
+.guests__content {
+  position: absolute; z-index: 2;
+  left: 10%; right: 10%; top: 31%; bottom: 31%;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+}
+.guests__eyebrow { margin: 0 0 4cqw; font: 400 3cqw "Montserrat", sans-serif; letter-spacing: .5em; color: var(--silver); }
+.guests__title {
+  margin: 0;
+  font: 400 5.2cqw/1.2 "Cinzel", serif;
+  letter-spacing: .06em;
+  background: var(--silver-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.guests__names {
+  margin: 4cqw 0 0;
+  min-height: 1.1em;
+  font: 400 12cqw/1.15 "Great Vibes", cursive;
+  padding: 0 .15em;
+  background: var(--silver-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 10px rgba(212, 217, 227, .35));
+}
+.guests .divider { width: 60%; margin: 4cqw auto; font-size: 3.4cqw; }
+.guests__places {
+  margin: 0;
+  min-height: 1.4em;
+  font: 400 4.6cqw "Playfair Display", serif;
+  font-variant-numeric: lining-nums;
+  letter-spacing: .04em;
+  color: #fff;
+}
+
+/* Cuenta regresiva: planetas que flotan dentro de la órbita */
+.orbit { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.orbit path { fill: none; stroke: #fff; vector-effect: non-scaling-stroke; }
+.orbit--back { z-index: 2; }
+.orbit--back path { stroke-width: 1; opacity: .35; }
+.orbit--front { z-index: 4; }
+.orbit--front > path { stroke-width: 1.3; opacity: .9; }
+.orbit--front .orbit__glow { stroke: #9fbcff; stroke-width: 4; opacity: .25; filter: blur(2px); }
+.orbit__glint path { stroke-width: 1; opacity: .9; }
+.orbit__glint { transform-box: fill-box; transform-origin: center; animation: glint 3.2s ease-in-out infinite; }
+.orbit__glint--2 { animation-delay: -1.6s; }
+@keyframes glint { 0%, 100% { opacity: .75; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.1); } }
+
+.countdown { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.orb {
+  position: absolute; top: 43.71%;
+  width: 19.55%; aspect-ratio: 1;
+  display: grid; place-items: center;
+  animation: orb-float 5.6s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.orb img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  filter: drop-shadow(0 0 1.4cqw rgba(90, 150, 255, .4));
+}
+.orb strong {
+  position: relative;
+  margin-top: -1cqw;
+  font: 400 8cqw/1 "Playfair Display", serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  background: var(--silver-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 8px rgba(160, 185, 255, .45));
+}
+@keyframes orb-float {
+  0%, 100% { transform: translateY(-1.3cqw); }
+  50% { transform: translateY(1.3cqw); }
+}
+
+/* Raspadita de la fecha */
+.scratch {
+  position: absolute; inset: 0; z-index: 5;
+  transition: opacity .9s ease, visibility 0s linear .9s;
+}
+.scratch__canvas {
+  display: block; width: 100%; height: 100%;
+  touch-action: none;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  cursor: grab;
+}
+.scratch.is-revealed { opacity: 0; visibility: hidden; pointer-events: none; }
+/* Botón de vidrio (igual a los botones de las piezas) */
+.glass-btn {
+  position: absolute; z-index: 3;
+  display: grid; place-items: center;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(225, 232, 245, .85);
+  background: linear-gradient(180deg, rgba(40, 60, 130, .55), rgba(6, 10, 32, .85));
+  box-shadow: 0 0 2.4cqw rgba(110, 150, 255, .45), inset 0 .4cqw 1.2cqw rgba(255, 255, 255, .14), inset 0 -.6cqw 1.4cqw rgba(0, 0, 0, .45);
+  backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+  color: #fff;
+  font: 400 3.9cqw/1 "Montserrat", sans-serif;
+  letter-spacing: .22em; text-indent: .22em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  animation: glass-glow 2.8s ease-in-out infinite;
+}
+.glass-btn:active { transform: scale(.97); }
+@keyframes glass-glow {
+  0%, 100% { box-shadow: 0 0 1.6cqw rgba(110, 150, 255, .35), inset 0 .4cqw 1.2cqw rgba(255, 255, 255, .14), inset 0 -.6cqw 1.4cqw rgba(0, 0, 0, .45); }
+  50% { box-shadow: 0 0 3.6cqw rgba(130, 170, 255, .7), inset 0 .4cqw 1.2cqw rgba(255, 255, 255, .14), inset 0 -.6cqw 1.4cqw rgba(0, 0, 0, .45); }
+}
+
+/* Modal: datos para el pago (mismo estilo que las piezas modales) */
+.pay-card {
+  position: relative;
+  container-type: inline-size;
+  width: min(88vw, 420px);
+  max-height: 92dvh; overflow-y: auto;
+  padding: 11cqw 8cqw 9cqw;
+  border-radius: 9cqw;
+  border: 1px solid rgba(225, 232, 245, .7);
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(80, 120, 230, .45), transparent 60%),
+    linear-gradient(180deg, #16245f, #060a20);
+  box-shadow: 0 0 40px rgba(90, 140, 255, .45), inset 0 0 30px rgba(140, 180, 255, .15);
+  color: #fff;
+  text-align: center;
+  animation: pop .45s cubic-bezier(.2, .9, .3, 1.2);
+}
+.pay-card__star {
+  position: absolute; left: 50%; top: 1.5cqw; width: 12cqw; height: 12cqw; margin-left: -6cqw;
+  background:
+    radial-gradient(circle, #fff 0 8%, rgba(200, 215, 255, .6) 14%, transparent 42%),
+    linear-gradient(90deg, transparent 47%, #fff 50%, transparent 53%),
+    linear-gradient(0deg, transparent 47%, #fff 50%, transparent 53%);
+}
+.pay-card__close {
+  position: absolute; top: 5cqw; right: 5cqw;
+  width: 10cqw; height: 10cqw; border-radius: 50%;
+  border: 1px solid rgba(225, 232, 245, .7);
+  background: rgba(6, 10, 32, .6); color: #fff;
+  font: 300 6cqw/1 "Montserrat", sans-serif;
+  cursor: pointer;
+}
+.pay-card__title {
+  margin: 0;
+  font: italic 400 7.6cqw/1.15 "Playfair Display", serif;
+  letter-spacing: .06em; text-transform: uppercase;
+  background: var(--silver-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.pay-card__divider { display: flex; align-items: center; gap: 3cqw; margin: 5cqw auto; width: 80%; color: #fff; font-size: 3.4cqw; }
+.pay-card__divider::before, .pay-card__divider::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(225, 232, 245, .8), transparent); }
+.pay-card__label { margin: 4.5cqw 0 1cqw; font: 400 3.2cqw "Montserrat", sans-serif; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
+.pay-card__label:first-of-type { margin-top: 0; }
+.pay-card__value {
+  margin: 0;
+  font: 400 6cqw/1.2 "Playfair Display", serif;
+  font-variant-numeric: lining-nums;
+  background: var(--silver-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  word-break: break-all;
+}
+.pay-card__value--num { font-size: 5.2cqw; letter-spacing: .02em; }
+.pay-card__sub { margin: 1cqw 0 0; font: 300 3.4cqw "Montserrat", sans-serif; letter-spacing: .08em; color: var(--muted); }
+.pay-card__copy, .pay-card__send {
+  display: block; width: 100%;
+  margin: 3cqw auto 0;
+  padding: 3.4cqw 2cqw;
+  border-radius: 999px;
+  border: 1px solid rgba(225, 232, 245, .7);
+  background: linear-gradient(180deg, rgba(40, 60, 130, .5), rgba(6, 10, 32, .85));
+  box-shadow: 0 0 2cqw rgba(110, 150, 255, .35), inset 0 .4cqw 1cqw rgba(255, 255, 255, .12);
+  color: #fff;
+  font: 400 3.4cqw/1 "Montserrat", sans-serif;
+  letter-spacing: .2em; text-transform: uppercase; text-decoration: none;
+  cursor: pointer;
+}
+.pay-card__copy { width: 70%; }
+.pay-card__send {
+  padding: 4.2cqw 2cqw;
+  font-size: 3.6cqw;
+  background: linear-gradient(180deg, rgba(70, 105, 210, .7), rgba(14, 24, 80, .9));
+  animation: glass-glow 2.8s ease-in-out infinite;
+}
+.pay-card .toast { bottom: auto; top: 50%; }
+
+/* Estrellas fugaces al hacer scroll */
+.shooting-sky { position: fixed; inset: 0; z-index: 14; pointer-events: none; overflow: hidden; }
+.shooting-star {
+  position: absolute; height: 2px; border-radius: 2px;
+  transform-origin: 100% 50%;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(190, 210, 255, .55) 60%, #fff);
+  filter: drop-shadow(0 0 4px rgba(160, 190, 255, .9));
+  opacity: 0;
+}
+.shooting-star::after {
+  content: ""; position: absolute; right: -2px; top: 50%;
+  width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 8px 3px rgba(180, 205, 255, .9);
+}
+
+/* Astronauta que salta por la invitación */
+.astro-buddy {
+  position: fixed; left: 0; top: 0; z-index: 15;
+  pointer-events: none;
+  opacity: 0; transition: opacity .8s ease .4s;
+  will-change: transform;
+}
+body:not(.intro-open) .astro-buddy { opacity: 1; }
+.astro-buddy__body { transform-origin: 50% 55%; }
+.astro-buddy svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 6px rgba(140, 175, 255, .55)); }
+
+/* Hasta raspar la fecha no se ve el resto de la invitación */
+body.date-locked .panel--date ~ *,
+body.date-locked .footer { display: none; }
+.confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 90; pointer-events: none; }
+
+/* Música: notas que suben mientras suena */
+.notes { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.notes i {
+  position: absolute; bottom: 42%; font-style: normal; font-size: 6cqw; color: #dfe6ff;
+  text-shadow: 0 0 10px rgba(160, 185, 255, .8);
+  opacity: 0;
+}
+.notes i:nth-child(1) { left: 22%; animation-delay: 0s; }
+.notes i:nth-child(2) { left: 34%; animation-delay: .8s; }
+.notes i:nth-child(3) { left: 50%; animation-delay: 1.6s; }
+.notes i:nth-child(4) { left: 64%; animation-delay: .4s; }
+.notes i:nth-child(5) { left: 76%; animation-delay: 1.2s; }
+body.is-playing .notes i { animation-name: note; animation-duration: 3s; animation-iteration-count: infinite; animation-timing-function: ease-out; }
+@keyframes note {
+  0% { opacity: 0; transform: translateY(0) rotate(-10deg); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-28cqw) rotate(12deg); }
+}
+
+/* Footer */
+.footer .panel__stage--footer > img { display: block; width: 100%; height: auto; }
+
+/* Modales con diseño en imagen */
+.img-modal {
+  width: 100vw; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: transparent;
+  display: grid; place-items: center;
+  overflow: hidden;
+}
+.img-modal:not([open]) { display: none; }
+.img-modal::backdrop { background: rgba(2, 3, 10, .82); backdrop-filter: blur(4px); }
+.img-modal__stage {
+  position: relative;
+  container-type: inline-size;
+  width: min(100vw, 480px, calc(100dvh * 941 / 1672));
+  animation: pop .45s cubic-bezier(.2, .9, .3, 1.2);
+}
+.img-modal__stage > img { display: block; width: 100%; height: 100%; }
+@keyframes pop { from { opacity: 0; transform: scale(.88); } to { opacity: 1; transform: none; } }
+
+.toast {
+  position: absolute; z-index: 4; left: 50%; bottom: 14%;
+  transform: translateX(-50%);
+  padding: .6rem 1.2rem; border-radius: 999px;
+  background: rgba(13, 22, 64, .9); border: 1px solid var(--border);
+  font: 400 3.6cqw "Montserrat", sans-serif; letter-spacing: .08em; color: #fff;
+  white-space: nowrap;
+  opacity: 0; transition: opacity .3s; pointer-events: none;
+}
+.toast.is-visible { opacity: 1; }
+
+/* Botón flotante de música */
+.audio-toggle {
+  position: fixed; right: max(1rem, calc(50vw - 240px + 1rem)); bottom: 1rem; z-index: 20;
+  width: 46px; height: 46px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1px solid rgba(212, 217, 227, .45); background: rgba(5, 6, 15, .8); color: var(--silver);
+  cursor: pointer;
+  opacity: 0; pointer-events: none; transition: opacity .4s;
+}
+body:not(.intro-open) .audio-toggle { opacity: 1; pointer-events: auto; }
+.audio-toggle__note { font-size: 1.2rem; }
+.audio-toggle__bars { display: none; gap: 3px; align-items: flex-end; height: 16px; }
+.audio-toggle__bars i { width: 3px; background: var(--silver); border-radius: 2px; animation: bars 1s ease-in-out infinite; }
+.audio-toggle__bars i:nth-child(2) { animation-delay: .2s; }
+.audio-toggle__bars i:nth-child(3) { animation-delay: .4s; }
+body.is-playing .audio-toggle__bars { display: flex; }
+body.is-playing .audio-toggle__note { display: none; }
+@keyframes bars { 0%, 100% { height: 4px; } 50% { height: 16px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Días con 3 cifras: un poco más chicos para que entren en el planeta */
+.orb strong.is-long { font-size: 6.6cqw; }
+
+/* Polvito lunar cuando aterriza la astronauta */
+.moon-dust {
+  position: absolute; width: 7px; height: 7px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(230, 236, 250, .9), rgba(160, 180, 220, 0) 70%);
+  pointer-events: none;
+}
