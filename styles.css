@@ -512,3 +512,19 @@ body.is-playing .audio-toggle__note { display: none; }
   position: absolute; bottom: max(18px, env(safe-area-inset-bottom)); left: 0; right: 0; margin: 0;
   font: 400 12px "Montserrat", sans-serif; letter-spacing: .3em; color: var(--muted);
 }
+
+/* Textos sobre la tarjeta de "Valor de la tarjeta" (inclinados como la pieza) */
+.ticket-text {
+  position: absolute; z-index: 2;
+  width: 64%;
+  transform: translate(-50%, -50%) rotate(-3.7deg);
+  text-align: center;
+  font: 400 4.1cqw/1.3 "Montserrat", sans-serif;
+  letter-spacing: .2em; text-indent: .2em;
+  text-transform: uppercase;
+  color: #e9edf5;
+  text-shadow: 0 .15cqw .2cqw rgba(0, 0, 0, .7), 0 0 1.2cqw rgba(170, 195, 255, .35);
+  pointer-events: none;
+}
+.ticket-text p { margin: 0; }
+.ticket-text--sm { font-size: 3.7cqw; line-height: 1.25; }
