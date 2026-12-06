@@ -141,6 +141,32 @@
       </div>
     </section>
 
+    <!-- Un poquito de mí (fotos de Alma) -->
+    <section class="gallery" aria-labelledby="gallery-title">
+      <div class="gallery__inner">
+        <span class="gallery__rule" aria-hidden="true"><span>✦</span></span>
+        <h2 id="gallery-title" class="gallery__title">Un poquito<br>de mí</h2>
+        <span class="gallery__rule" aria-hidden="true"><span>✦</span></span>
+        <div class="gallery__grid">
+          <button class="photo photo--wide" type="button" aria-label="Ver foto 1 de 5">
+            <img src="assets/fotos/alma-01.jpg" alt="Alma sonriendo entre papelitos plateados, con un globo del número 15" width="1080" height="810" loading="lazy" decoding="async" style="object-position: 50% 35%">
+          </button>
+          <button class="photo" type="button" aria-label="Ver foto 2 de 5">
+            <img src="assets/fotos/alma-02.jpg" alt="Alma apoyada en el marco de una puerta antigua" width="810" height="1080" loading="lazy" decoding="async" style="object-position: 50% 45%">
+          </button>
+          <button class="photo" type="button" aria-label="Ver foto 3 de 5">
+            <img src="assets/fotos/alma-03.jpg" alt="Alma en blanco y negro, apoyada junto a una ventana" width="810" height="1080" loading="lazy" decoding="async" style="object-position: 45% 40%">
+          </button>
+          <button class="photo" type="button" aria-label="Ver foto 4 de 5">
+            <img src="assets/fotos/alma-04.jpg" alt="Alma de pie en el marco de una ventana con postigos verdes" width="810" height="1080" loading="lazy" decoding="async" style="object-position: 55% 45%">
+          </button>
+          <button class="photo" type="button" aria-label="Ver foto 5 de 5">
+            <img src="assets/fotos/alma-05.jpg" alt="Alma mirando a un costado, con la mano apoyada en una pared de ladrillos" width="810" height="1080" loading="lazy" decoding="async" style="object-position: 50% 40%">
+          </button>
+        </div>
+      </div>
+    </section>
+
     <!-- 9. Regalos -->
     <section class="panel" aria-label="Regalos" data-twinkles="835,640 425,705 655,685 880,1525">
       <div class="panel__stage">
@@ -204,6 +230,15 @@
     </div>
   </dialog>
 
+  <!-- Visor de fotos -->
+  <dialog class="lightbox" aria-label="Fotos de Alma">
+    <button class="lightbox__close" type="button" data-close-lightbox aria-label="Cerrar">&times;</button>
+    <button class="lightbox__nav lightbox__nav--prev" type="button" data-prev-photo aria-label="Foto anterior">&#8249;</button>
+    <figure class="lightbox__frame"><img class="lightbox__img" src="" alt=""></figure>
+    <button class="lightbox__nav lightbox__nav--next" type="button" data-next-photo aria-label="Foto siguiente">&#8250;</button>
+    <p class="lightbox__count" aria-live="polite"></p>
+  </dialog>
+
   <!-- Modal: Datos para pagar la tarjeta -->
   <dialog id="pay-modal" class="img-modal" aria-labelledby="pay-modal-title">
     <div class="pay-card">
@@ -244,6 +279,7 @@
   <script src="script.js"></script>
   <script src="scratch.js"></script>
   <script src="efectos.js"></script>
+  <script src="galeria.js"></script>
   <script src="invitation-personalization.js"></script>
 </body>
 </html>

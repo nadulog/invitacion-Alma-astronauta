@@ -411,3 +411,104 @@ body.is-playing .audio-toggle__note { display: none; }
   background: radial-gradient(circle, rgba(230, 236, 250, .9), rgba(160, 180, 220, 0) 70%);
   pointer-events: none;
 }
+
+/* ---------- "Un poquito de mí": fotos con marco plateado sobre el cielo de estrellas ---------- */
+.gallery {
+  position: relative;
+  container-type: inline-size;
+  padding: 14cqw 6cqw 16cqw;
+  background:
+    radial-gradient(70% 35% at 15% 20%, rgba(40, 80, 190, .28), transparent 70%),
+    radial-gradient(60% 30% at 90% 75%, rgba(40, 80, 190, .22), transparent 70%),
+    linear-gradient(180deg, rgba(3, 5, 14, .35), rgba(3, 5, 14, .15) 50%, rgba(3, 5, 14, .35));
+  overflow: hidden;
+}
+.gallery__inner { text-align: center; }
+.gallery__title {
+  margin: 3cqw 0;
+  font: italic 400 10.5cqw/1.12 "Playfair Display", serif;
+  letter-spacing: .04em; text-transform: uppercase;
+  background: var(--silver-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  background-size: 100% 1.12em; background-repeat: repeat-y;
+}
+.gallery__rule { display: flex; align-items: center; gap: 2.4cqw; width: 42%; margin: 0 auto; color: #fff; font-size: 3.6cqw; text-shadow: 0 0 8px rgba(160, 190, 255, .9); }
+.gallery__rule::before, .gallery__rule::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(225, 232, 245, .9), transparent); }
+.gallery__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4.5cqw;
+  margin-top: 9cqw;
+}
+.photo {
+  position: relative;
+  display: block;
+  padding: 1.4cqw;
+  border: 1px solid rgba(225, 232, 245, .75);
+  border-radius: 4cqw;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .22), rgba(120, 140, 190, .08) 40%, rgba(255, 255, 255, .16));
+  box-shadow: 0 0 3cqw rgba(110, 150, 255, .35), inset 0 0 1.5cqw rgba(255, 255, 255, .12);
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.photo:active { transform: scale(.98); box-shadow: 0 0 5cqw rgba(130, 170, 255, .6); }
+.photo:focus-visible { outline: 2px solid var(--silver); outline-offset: 4px; }
+.photo img {
+  display: block; width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 2.8cqw;
+}
+.photo--wide { grid-column: 1 / -1; }
+.photo--wide img { aspect-ratio: 4 / 3; }
+/* destellito en la esquina de cada marco */
+.photo::after {
+  content: ""; position: absolute; top: -2.2cqw; right: -2.2cqw;
+  width: 6cqw; height: 6cqw;
+  background:
+    radial-gradient(circle, #fff 0 9%, rgba(200, 215, 255, .6) 15%, transparent 42%),
+    linear-gradient(90deg, transparent 46%, #fff 50%, transparent 54%),
+    linear-gradient(0deg, transparent 46%, #fff 50%, transparent 54%);
+  animation: twinkle 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+.photo:nth-child(2)::after { animation-delay: -1.2s; }
+.photo:nth-child(3)::after { animation-delay: -2.4s; }
+.photo:nth-child(4)::after { animation-delay: -.6s; }
+.photo:nth-child(5)::after { animation-delay: -1.8s; }
+
+/* Visor de fotos */
+.lightbox {
+  width: 100vw; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: transparent; color: #fff;
+}
+.lightbox[open] { display: grid; place-items: center; animation: pop .35s ease-out; }
+.lightbox::backdrop { background: rgba(2, 3, 10, .92); backdrop-filter: blur(6px); }
+.lightbox__frame {
+  margin: 0;
+  padding: 6px;
+  border: 1px solid rgba(225, 232, 245, .7);
+  border-radius: 16px;
+  box-shadow: 0 0 40px rgba(110, 150, 255, .4);
+  background: rgba(13, 22, 64, .5);
+}
+.lightbox__img { display: block; max-width: min(88vw, 460px); max-height: 78dvh; border-radius: 11px; }
+.lightbox__close, .lightbox__nav {
+  position: absolute;
+  width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1px solid rgba(225, 232, 245, .7);
+  background: rgba(6, 10, 32, .7); color: #fff;
+  font: 300 26px/1 "Montserrat", sans-serif;
+  cursor: pointer;
+}
+.lightbox__close { top: max(14px, env(safe-area-inset-top)); right: 14px; }
+.lightbox__nav { top: 50%; transform: translateY(-50%); }
+.lightbox__nav--prev { left: 10px; }
+.lightbox__nav--next { right: 10px; }
+.lightbox__count {
+  position: absolute; bottom: max(18px, env(safe-area-inset-bottom)); left: 0; right: 0; margin: 0;
+  font: 400 12px "Montserrat", sans-serif; letter-spacing: .3em; color: var(--muted);
+}
